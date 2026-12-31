@@ -26,8 +26,8 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p _site
-          cp blood-online-rp.html _site/index.html
-          cp blood-online-donate.html _site/
+          cp index.html _site/index.html
+          if [ -f blood-online-donate.html ]; then cp blood-online-donate.html _site/; fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
